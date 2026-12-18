@@ -1,0 +1,137 @@
+<!-- PURPOSE: This page is part of the portfolio. Comments below explain the main sections. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Clark Dalapag</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<nav class="navbar">
+    <h2>CLARK<span>.</span></h2>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a class="active" href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<main class="content">
+    <h1>My <span>Activities</span></h1>
+    <p class="section-description">My school activities and projects in Information Technology.</p>
+    <section class="card upload-panel">
+        <h2>Add Your Activity</h2>
+        <p>Select one activity file or an entire activity folder. Your added activities will appear below and remain saved in this browser.</p>
+    
+<!-- Upload controls: choose individual files or a complete activity folder. -->
+    <div class="upload-controls">
+            <label class="btn upload-label" for="activity-files">＋ Add File(s)</label>
+            <input id="activity-files" type="file" multiple hidden>
+            <label class="btn btn-outline upload-label" for="activity-folder">＋ Add Folder</label>
+            <input id="activity-folder" type="file" webkitdirectory directory multiple hidden>
+        </div>
+        <p class="upload-help">Tip: For a website activity, choose the whole folder so its HTML, CSS, JavaScript, and images are included.</p>
+        <p id="upload-status" class="upload-status" aria-live="polite"></p>
+    </section>
+
+    <h2 class="added-heading">My Added Activities</h2>
+    <div id="added-projects" class="project-grid"></div>
+
+    <h2 class="added-heading">School Activities</h2>
+
+<!-- Activity cards: each card links to an activity and its source code. -->
+    <div class="project-grid">
+        <article class="card project-card">
+            <p class="activity-number">ACTIVITY 01</p>
+            <h2>Activity 1: Basic HTML Page</h2>
+            <p>My first HTML page with a title and heading.</p>
+            <a class="btn" href="activities/activity-1/activity1.html" target="_blank" rel="noopener noreferrer">View Activity</a>
+            <a class="btn btn-outline" href="code.html?a=1">View Code</a>
+        </article>
+        <article class="card project-card">
+            <p class="activity-number">ACTIVITY 02</p>
+            <h2>Activity 2: Lists and Background Image</h2>
+            <p>Ordered and unordered lists of favorite fruits with an image background.</p>
+            <a class="btn" href="activities/activity-2/activity2.html" target="_blank" rel="noopener noreferrer">View Activity</a>
+            <a class="btn btn-outline" href="code.html?a=2">View Code</a>
+        </article>
+        <article class="card project-card">
+            <p class="activity-number">ACTIVITY 03</p>
+            <h2>Activity 3: Image Table</h2>
+            <p>A table of animal pictures with labels.</p>
+            <a class="btn" href="activities/activity-3/activity3.html" target="_blank" rel="noopener noreferrer">View Activity</a>
+            <a class="btn btn-outline" href="code.html?a=3">View Code</a>
+        </article>
+        <article class="card project-card">
+            <p class="activity-number">ACTIVITY 04</p>
+            <h2>Activity 4: Website Pages</h2>
+            <p>Starter HTML pages: activity, home, and contact.</p>
+            <a class="btn" href="activities/activity-4/activity4.html" target="_blank" rel="noopener noreferrer">View Activity</a>
+            <a class="btn btn-outline" href="code.html?a=4">View Code</a>
+        </article>
+        <article class="card project-card">
+            <p class="activity-number">ACTIVITY 05</p>
+            <h2>Activity 5: JavaScript Alert</h2>
+            <p>A button that shows a JavaScript alert box.</p>
+            <a class="btn" href="activities/activity-5/activity5.html" target="_blank" rel="noopener noreferrer">View Activity</a>
+            <a class="btn btn-outline" href="code.html?a=5">View Code</a>
+        </article>
+        <article class="card project-card">
+            <p class="activity-number">ACTIVITY 06</p>
+            <h2>Activity 6: JavaScript Prompt</h2>
+            <p>Asks for the user's full name and displays a greeting.</p>
+            <a class="btn" href="activities/activity-6/activity6.html" target="_blank" rel="noopener noreferrer">View Activity</a>
+            <a class="btn btn-outline" href="code.html?a=6">View Code</a>
+        </article>
+        <article class="card project-card">
+            <p class="activity-number">ACTIVITY 07</p>
+            <h2>Activity 7: Arithmetic Operators</h2>
+            <p>Computes sum, difference, product, quotient, and remainder of two numbers.</p>
+            <a class="btn" href="activities/activity-7/activity7.html" target="_blank" rel="noopener noreferrer">View Activity</a>
+            <a class="btn btn-outline" href="code.html?a=7">View Code</a>
+        </article>
+        <article class="card project-card">
+            <p class="activity-number">ACTIVITY 08</p>
+            <h2>Activity 8: Loops</h2>
+            <p>Examples of loops in JavaScript, including the for loop.</p>
+            <a class="btn" href="activities/activity-8/activity8.html" target="_blank" rel="noopener noreferrer">View Activity</a>
+            <a class="btn btn-outline" href="code.html?a=8">View Code</a>
+        </article>
+        <article class="card project-card">
+            <p class="activity-number">ACTIVITY 09</p>
+            <h2>Activity 9: Random Number Generator</h2>
+            <p>Generates a random number with a Generate and Clear button.</p>
+            <a class="btn" href="activities/activity-9/activity9.html" target="_blank" rel="noopener noreferrer">View Activity</a>
+            <a class="btn btn-outline" href="code.html?a=9">View Code</a>
+        </article>
+        <article class="card project-card">
+            <p class="activity-number">ACTIVITY 10</p>
+            <h2>Activity 10: HTML DOM Events</h2>
+            <p>Counts mouse events such as onmouseenter, onmouseover, and onmousemove.</p>
+            <a class="btn" href="activities/activity-10/activity10.html" target="_blank" rel="noopener noreferrer">View Activity</a>
+            <a class="btn btn-outline" href="code.html?a=10">View Code</a>
+        </article>
+        <article class="card project-card">
+            <p class="activity-number">ACTIVITY 11</p>
+            <h2>Activity 11: Array Random Name Picker</h2>
+            <p>Enter a list of names and pick one at random.</p>
+            <a class="btn" href="activities/activity-11/activity11.html" target="_blank" rel="noopener noreferrer">View Activity</a>
+            <a class="btn btn-outline" href="code.html?a=11">View Code</a>
+        </article>
+        <article class="card project-card">
+            <p class="activity-number">ACTIVITY 12</p>
+            <h2>Activity 12: API Integration (User Directory)</h2>
+            <p>Fetches a list of users from an API and displays their name, email, and city as cards.</p>
+            <a class="btn" href="activities/activity-12/activity12.html" target="_blank" rel="noopener noreferrer">View Activity</a>
+            <a class="btn btn-outline" href="code.html?a=12">View Code</a>
+        </article>
+    </div>
+</main>
+
+<footer><p>© 2026 Clark Dalapag. All Rights Reserved.</p></footer>
+<script src="js/added-run.js"></script>
+<script src="js/portfolio-upload.js"></script>
+</body>
+</html>

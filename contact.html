@@ -1,0 +1,45 @@
+<!-- PURPOSE: This page is part of the portfolio. Comments below explain the main sections. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Clark Dalapag</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<nav class="navbar">
+    <h2>Clark<span>.</span></h2>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a class="active" href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<main class="content">
+    <h1>Contact <span>Me</span></h1>
+    <section class="card">
+        <h2>My Contact Information</h2>
+        <p><strong>Email:</strong>clarkzilong69@gmail.com</p>
+        <p><strong>Facebook:</strong> Clark Austin T. Dalapag</p>
+        <p><strong>Location:</strong> Lunocan, Manolo Fortich, Bukidnon</p>
+        <p><a href="https://maps.app.goo.gl/Fx91XvSArXdUb9xe8" target="_blank" rel="noopener noreferrer">View the shared Google Maps location</a></p>
+    </section>
+
+    <h2 class="map-heading">Locations Around Lunocan</h2>
+    <p class="section-description">Map of selected places around Manolo Fortich. Click a marker to see its name.</p>
+
+<!-- Map container: Leaflet displays the interactive map inside this element. -->
+    <div id="map"></div>
+    <p id="map-status" class="map-status" aria-live="polite">Loading map locations...</p>
+</main>
+
+<footer><p>© 2026 Clark Dalapag. All Rights Reserved.</p></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

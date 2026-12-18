@@ -1,0 +1,113 @@
+<!-- PURPOSE: This page is part of the portfolio. Comments below explain the main sections. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Code | Clark Dalapag</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<nav class="navbar">
+    <h2>CLARK<span>.</span></h2>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a class="active" href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<main class="content">
+    <h1 id="code-title">Activity <span>Code</span></h1>
+    <p class="section-description" id="code-sub"></p>
+    <div class="code-actions">
+        <a class="btn btn-outline" href="portfolio.html">&larr; Back to Portfolio</a>
+        <a class="btn" id="run-link" href="#" target="_blank" rel="noopener noreferrer">Run Activity</a>
+    </div>
+    <div class="code-tabs" id="code-tabs"></div>
+
+<!-- Code viewer: JavaScript places the selected activity source code here. -->
+    <div class="code-box">
+        <div class="code-bar"><span id="file-name"></span><button type="button" id="copy-btn">Copy</button></div>
+        <pre><code id="code-view"></code></pre>
+    </div>
+</main>
+
+<footer><p>&copy; 2026 Clark Dalapag. All Rights Reserved.</p></footer>
+
+<script src="js/code-data.js"></script>
+<script src="js/added-run.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const n = params.get("a");
+const addedId = params.get("added");
+const tabs = document.getElementById("code-tabs");
+const view = document.getElementById("code-view");
+const fileName = document.getElementById("file-name");
+const runLink = document.getElementById("run-link");
+const sub = document.getElementById("code-sub");
+let files = [];
+
+function show(i) {
+    const f = files[i];
+    fileName.textContent = f.name;
+    view.textContent = f.code.trim() ? f.code : "(This file is empty.)";
+    [...tabs.children].forEach((b, j) => b.classList.toggle("active", j === i));
+}
+
+function render() {
+    if (!files.length) {
+        sub.textContent = "No code is available for this activity yet.";
+        document.querySelector(".code-box").style.display = "none";
+        runLink.style.display = "none";
+        return;
+    }
+    sub.textContent = files.length + " file" + (files.length > 1 ? "s" : "") + " in this activity.";
+    files.forEach((f, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = f.name;
+        b.onclick = () => show(i);
+        tabs.appendChild(b);
+    });
+    show(0);
+}
+
+if (addedId) {
+    // Activity added with "Add File(s)" / "Add Folder" (saved in this browser)
+    document.getElementById("code-title").innerHTML = "Added Activity <span>Code</span>";
+    runLink.style.display = "none";
+    window.AddedRun.getActivity(addedId).then(async activity => {
+        if (!activity) { render(); return; }
+        document.getElementById("code-title").innerHTML = "";
+        const heading = document.getElementById("code-title");
+        heading.append(activity.title + " ");
+        const accent = document.createElement("span");
+        accent.textContent = "Code";
+        heading.appendChild(accent);
+
+        const textFiles = activity.files.filter(f => window.AddedRun.isTextFile(f));
+        files = await Promise.all(textFiles.map(async f => ({ name: f.path, code: await f.blob.text() })));
+        if (window.AddedRun.findMainIndex(activity.files) !== -1) {
+            runLink.style.display = "";
+            runLink.onclick = e => { e.preventDefault(); window.AddedRun.runActivity(activity); };
+        }
+        render();
+    }).catch(() => { render(); });
+} else {
+    // Built-in activities (Activity 1, 2, 3, ...)
+    files = (typeof ACTIVITY_CODE !== "undefined" && ACTIVITY_CODE[n]) || [];
+    document.getElementById("code-title").innerHTML = "Activity " + (n || "?") + " <span>Code</span>";
+    runLink.href = "activities/activity-" + n + "/activity" + n + ".html";
+    render();
+}
+
+document.getElementById("copy-btn").onclick = async function () {
+    try { await navigator.clipboard.writeText(view.textContent); this.textContent = "Copied!"; }
+    catch (e) { this.textContent = "Press Ctrl+C"; }
+    setTimeout(() => this.textContent = "Copy", 1500);
+};
+</script>
+</body>
+</html>

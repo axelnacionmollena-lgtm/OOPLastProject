@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>View Code | Clark Dalapag</title>
+    <title>View Code | Axel N. Mollena</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <nav class="navbar">
-    <h2>CLARK<span>.</span></h2>
+    <h2>AXEL<span>.</span></h2>
     <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -27,14 +27,13 @@
     </div>
     <div class="code-tabs" id="code-tabs"></div>
 
-<!-- Code viewer: JavaScript places the selected activity source code here. -->
     <div class="code-box">
         <div class="code-bar"><span id="file-name"></span><button type="button" id="copy-btn">Copy</button></div>
         <pre><code id="code-view"></code></pre>
     </div>
 </main>
 
-<footer><p>&copy; 2026 Clark Dalapag. All Rights Reserved.</p></footer>
+<footer><p>&copy; 2026 Axel N. Mollena. All Rights Reserved.</p></footer>
 
 <script src="js/code-data.js"></script>
 <script src="js/added-run.js"></script>
@@ -75,13 +74,12 @@ function render() {
 }
 
 if (addedId) {
-    // Activity added with "Add File(s)" / "Add Folder" (saved in this browser)
     document.getElementById("code-title").innerHTML = "Added Activity <span>Code</span>";
     runLink.style.display = "none";
     window.AddedRun.getActivity(addedId).then(async activity => {
         if (!activity) { render(); return; }
-        document.getElementById("code-title").innerHTML = "";
         const heading = document.getElementById("code-title");
+        heading.textContent = "";
         heading.append(activity.title + " ");
         const accent = document.createElement("span");
         accent.textContent = "Code";
@@ -96,7 +94,6 @@ if (addedId) {
         render();
     }).catch(() => { render(); });
 } else {
-    // Built-in activities (Activity 1, 2, 3, ...)
     files = (typeof ACTIVITY_CODE !== "undefined" && ACTIVITY_CODE[n]) || [];
     document.getElementById("code-title").innerHTML = "Activity " + (n || "?") + " <span>Code</span>";
     runLink.href = "activities/activity-" + n + "/activity" + n + ".html";
